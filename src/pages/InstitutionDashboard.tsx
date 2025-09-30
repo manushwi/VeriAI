@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 
 const InstitutionDashboard = () => {
   const navigate = useNavigate();
+  const [isSaving, setIsSaving] = useState(false);
   const [uploadedDocs, setUploadedDocs] = useState({
     accreditation: false,
     faculty: false,
@@ -28,6 +29,17 @@ const InstitutionDashboard = () => {
       title: "Document Uploaded",
       description: "Your document has been uploaded successfully",
     });
+  };
+
+  const handleSaveDetails = () => {
+    setIsSaving(true);
+    setTimeout(() => {
+      setIsSaving(false);
+      toast({
+        title: "Details Saved",
+        description: "Your institution details have been saved successfully",
+      });
+    }, 1500);
   };
 
   return (
@@ -162,7 +174,20 @@ const InstitutionDashboard = () => {
                 <Input id="placementRate" type="number" placeholder="e.g., 85" />
               </div>
 
-              <Button className="w-full">Save Details</Button>
+              <Button 
+                className="w-full" 
+                onClick={handleSaveDetails}
+                disabled={isSaving}
+              >
+                {isSaving ? (
+                  <span className="flex items-center gap-2 animate-pulse">
+                    <span className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                    Saving...
+                  </span>
+                ) : (
+                  "Save Details"
+                )}
+              </Button>
             </CardContent>
           </Card>
         </div>

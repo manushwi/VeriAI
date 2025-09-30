@@ -13,6 +13,7 @@ import {
   Download,
   CheckCircle,
   XCircle,
+  FileText,
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
@@ -46,6 +47,13 @@ const InstitutionDetail = () => {
     { category: "Faculty", score: 65 },
     { category: "Placements", score: 82 },
     { category: "Research", score: 70 },
+  ];
+
+  const uploadedDocuments = [
+    { name: "Accreditation Certificate (NAAC/NBA)", uploaded: true, date: "2025-01-10" },
+    { name: "Faculty Details Document", uploaded: true, date: "2025-01-12" },
+    { name: "Infrastructure Report", uploaded: true, date: "2025-01-13" },
+    { name: "Financial Statements", uploaded: true, date: "2025-01-14" },
   ];
 
   const handleApprove = () => {
@@ -264,6 +272,36 @@ const InstitutionDetail = () => {
             </CardContent>
           </Card>
         </div>
+
+        {/* Uploaded Documents */}
+        <Card className="mb-6">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <FileText className="h-5 w-5 text-primary" />
+              <CardTitle>Uploaded Documents</CardTitle>
+            </div>
+            <CardDescription>Documents submitted by the institution</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {uploadedDocuments.map((doc, index) => (
+                <div key={index} className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50 transition-colors">
+                  <div className="flex items-center gap-3">
+                    <FileCheck className="h-5 w-5 text-success" />
+                    <div>
+                      <p className="font-medium">{doc.name}</p>
+                      <p className="text-xs text-muted-foreground">Uploaded on {doc.date}</p>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm">
+                    <Download className="h-4 w-4 mr-2" />
+                    View
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Actions */}
         <Card>
