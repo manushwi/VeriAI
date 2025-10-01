@@ -37,8 +37,8 @@ const InstitutionDetail = () => {
   };
 
   const documentData = [
-    { name: "Complete", value: 85, color: "hsl(var(--success))" },
-    { name: "Missing", value: 15, color: "hsl(var(--destructive))" },
+    { name: "Complete", value: 85, color: "hsl(var(--primary))" },
+    { name: "Missing", value: 15, color: "hsl(var(--primary-foreground))" },
   ];
 
   const performanceData = [
@@ -187,7 +187,7 @@ const InstitutionDetail = () => {
                     labelLine={false}
                     label={({ name, value }) => `${name}: ${value}%`}
                     outerRadius={80}
-                    fill="#8884d8"
+                    fill="#212121"
                     dataKey="value"
                   >
                     {documentData.map((entry, index) => (
@@ -328,7 +328,7 @@ const InstitutionDetail = () => {
                 <XCircle className="h-4 w-4 mr-2" />
                 Reject Application
               </Button>
-              <Button className="flex-1" onClick={handleApprove}>
+              <Button className="flex-1 text-white" onClick={handleApprove}>
                 <CheckCircle className="h-4 w-4 mr-2" />
                 Approve Application
               </Button>

@@ -184,7 +184,7 @@ const InstitutionDashboard = () => {
               </div>
 
               <Button 
-                className="w-full" 
+                className="w-full text-white" 
                 onClick={handleSaveDetails}
                 disabled={isSaving}
               >
@@ -223,7 +223,7 @@ const InstitutionDashboard = () => {
               </div>
               <Button 
                 disabled={completionPercentage < 100}
-                className="rounded-lg"
+                className="rounded-lg text-white"
                 size="lg"
               >
                 Submit Application

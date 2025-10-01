@@ -83,7 +83,7 @@ const Login = () => {
                   />
                 </div>
                 <Button
-                  className="w-full"
+                  className="w-full text-white"
                   onClick={() => handleLogin("institution")}
                 >
                   Login as Institution
@@ -127,7 +127,7 @@ const Login = () => {
                   />
                 </div>
                 <Button
-                  className="w-full"
+                  className="w-full text-white"
                   onClick={() => handleLogin("officer")}
                 >
                   Login as Officer

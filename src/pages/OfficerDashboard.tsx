@@ -136,54 +136,48 @@ const OfficerDashboard = () => {
         </div>
 
         {/* Applications List */}
-        <Card className="border-0 shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-2xl">Institution Applications</CardTitle>
-            <CardDescription className="text-base">Review and process approval requests</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {mockInstitutions.map((institution) => (
-                <div
-                  key={institution.id}
-                  className="border-0 rounded-xl p-6 bg-gradient-to-br from-card to-muted/20 hover:shadow-lg transition-all hover:-translate-y-1"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        {getStatusIcon(institution.status)}
-                        <h3 className="font-semibold">{institution.name}</h3>
-                      </div>
-                      <div className="grid grid-cols-3 gap-4 text-sm text-muted-foreground mb-3">
-                        <div>
-                          <span className="block text-xs">Application Date</span>
-                          <span className="font-medium">{institution.applicationDate}</span>
-                        </div>
-                        <div>
-                          <span className="block text-xs">AI Score</span>
-                          <span className="font-medium">{institution.score}/100</span>
-                        </div>
-                        <div>
-                          <span className="block text-xs">NAAC Grade</span>
-                          <span className="font-medium">{institution.naacGrade}</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {getStatusBadge(institution.status)}
-                      </div>
-                    </div>
-                    <Button
-                      onClick={() => navigate(`/officer-dashboard/${institution.id}`)}
-                      className="rounded-lg"
-                    >
-                      View Details
-                    </Button>
-                  </div>
-                </div>
-              ))}
+        <div className="space-y-4">
+  {mockInstitutions.map((institution) => (
+    <Card
+      key={institution.id}
+      className="border-0 rounded-xl shadow-md hover:shadow-xl transition-all cursor-pointer"
+      onClick={() => navigate(`/officer-dashboard/${institution.id}`)}
+    >
+      <CardContent className="p-6">
+        <div className="flex items-start justify-between">
+          {/* Left Section */}
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-2">
+              {getStatusIcon(institution.status)}
+              <h3 className="text-xl font-bold">{institution.name}</h3>
             </div>
-          </CardContent>
-        </Card>
+
+            <div className="flex flex-wrap gap-3 text-sm text-muted-foreground mb-4">
+              <span className="bg-muted px-3 py-1 rounded-lg">
+                Application Date: {institution.applicationDate}
+              </span>
+              <span className="bg-muted px-3 py-1 rounded-lg">
+                NAAC Grade: {institution.naacGrade}
+              </span>
+              {getStatusBadge(institution.status)}
+            </div>
+          </div>
+        </div>
+
+        {/* Action Button */}
+        <div className="flex justify-end mt-4">
+          <Button
+            onClick={() => navigate(`/officer-dashboard/${institution.id}`)}
+            className="rounded-lg"
+          >
+            View Details
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  ))}
+</div>
+
       </div>
     </div>
   );
