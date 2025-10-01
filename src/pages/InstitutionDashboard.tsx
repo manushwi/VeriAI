@@ -45,16 +45,18 @@ const InstitutionDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b bg-card">
+      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Shield className="h-8 w-8 text-primary" />
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <Shield className="h-6 w-6 text-white" />
+            </div>
             <div>
-              <h1 className="text-xl font-bold">Institution Dashboard</h1>
-              <p className="text-xs text-muted-foreground">Manage your approval application</p>
+              <h1 className="text-xl font-bold">Institution Portal</h1>
+              <p className="text-xs text-muted-foreground">Application Management</p>
             </div>
           </div>
-          <Button variant="outline" onClick={() => navigate("/")}>
+          <Button variant="outline" onClick={() => navigate("/")} className="rounded-lg">
             Logout
           </Button>
         </div>
@@ -62,31 +64,34 @@ const InstitutionDashboard = () => {
 
       <div className="container mx-auto px-4 py-8">
         {/* Progress Section */}
-        <Card className="mb-8">
+        <Card className="mb-8 border-0 shadow-lg bg-gradient-to-br from-card to-card/50">
           <CardHeader>
-            <CardTitle>Application Progress</CardTitle>
-            <CardDescription>Complete all sections to submit your application</CardDescription>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-2xl">Application Progress</CardTitle>
+                <CardDescription className="text-base mt-1">Complete all sections to submit your application</CardDescription>
+              </div>
+              <div className="text-4xl font-bold text-primary">{completionPercentage.toFixed(0)}%</div>
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>Overall Completion</span>
-                <span className="font-semibold">{completionPercentage.toFixed(0)}%</span>
-              </div>
-              <Progress value={completionPercentage} />
-            </div>
+            <Progress value={completionPercentage} className="h-3" />
           </CardContent>
         </Card>
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Document Upload Section */}
-          <Card>
+          <Card className="border-0 shadow-lg">
             <CardHeader>
-              <div className="flex items-center gap-2">
-                <Upload className="h-5 w-5 text-primary" />
-                <CardTitle>Document Upload</CardTitle>
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <Upload className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl">Document Upload</CardTitle>
+                  <CardDescription className="text-sm mt-1">Upload required documents for approval</CardDescription>
+                </div>
               </div>
-              <CardDescription>Upload required documents for approval</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -140,13 +145,17 @@ const InstitutionDashboard = () => {
           </Card>
 
           {/* Institution Details Form */}
-          <Card>
+          <Card className="border-0 shadow-lg">
             <CardHeader>
-              <div className="flex items-center gap-2">
-                <Building className="h-5 w-5 text-primary" />
-                <CardTitle>Institution Details</CardTitle>
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <Building className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl">Institution Details</CardTitle>
+                  <CardDescription className="text-sm mt-1">Provide your institution information</CardDescription>
+                </div>
               </div>
-              <CardDescription>Provide your institution information</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -193,22 +202,30 @@ const InstitutionDashboard = () => {
         </div>
 
         {/* Status Card */}
-        <Card className="mt-6">
+        <Card className="mt-6 border-0 shadow-lg bg-gradient-to-br from-primary/5 to-accent/5">
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-primary" />
-              <CardTitle>Application Status</CardTitle>
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <FileText className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <CardTitle className="text-xl">Application Status</CardTitle>
+              </div>
             </div>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-semibold">Current Status: Under Review</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="font-semibold text-lg">Current Status: Under Review</p>
+                <p className="text-sm text-muted-foreground mt-1">
                   Your application is being processed by the approval committee
                 </p>
               </div>
-              <Button disabled={completionPercentage < 100}>
+              <Button 
+                disabled={completionPercentage < 100}
+                className="rounded-lg"
+                size="lg"
+              >
                 Submit Application
               </Button>
             </div>
